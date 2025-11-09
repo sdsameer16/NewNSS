@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+// Get backend URL from environment variable
+// Development: REACT_APP_BACKEND_URL from .env (http://localhost:5000)
+// Production: REACT_APP_BACKEND_URL from .env.production (your Render URL)
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+const API_BASE_URL = `${BACKEND_URL}/api`;
+
+console.log('🔗 Backend URL:', BACKEND_URL);
+console.log('🔗 API Base URL:', API_BASE_URL);
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -39,5 +46,7 @@ api.interceptors.response.use(
   }
 );
 
+// Export both the api instance and the backend URL
+export { BACKEND_URL };
 export default api;
 

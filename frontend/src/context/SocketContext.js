@@ -69,8 +69,8 @@ export const SocketProvider = ({ children }) => {
       console.log('   User ID:', user._id || user.id);
       console.log('   User Role:', user.role);
       
-      // Connect to Socket.IO server
-      const socketUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+      // Connect to Socket.IO server using backend URL from environment
+      const socketUrl = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
       console.log('   Connecting to:', socketUrl);
       
       const newSocket = io(socketUrl, {

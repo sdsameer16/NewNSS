@@ -24,8 +24,9 @@ const ContributionForm = ({ participation, onClose, onSuccess }) => {
       // Handle both Cloudinary URLs and local file URLs
       let fileUrl = response.data.url;
       if (fileUrl.startsWith('/uploads/')) {
-        // Local file - prepend API base URL
-        fileUrl = `${process.env.REACT_APP_API_URL || 'http://localhost:5000'}${fileUrl}`;
+        // Local file - prepend backend URL from environment
+        const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+        fileUrl = `${BACKEND_URL}${fileUrl}`;
       }
 
       const newEvidence = {

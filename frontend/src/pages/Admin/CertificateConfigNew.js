@@ -3,6 +3,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
+// Get backend URL from environment variable
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+
 const CertificateConfigNew = () => {
   const { eventId } = useParams();
   const navigate = useNavigate();
@@ -63,7 +66,7 @@ const CertificateConfigNew = () => {
           // Check if URL is already a full URL (Cloudinary) or a local path
           const imgUrl = eventData.certificate.templateUrl.startsWith('http')
             ? eventData.certificate.templateUrl  // Use Cloudinary URL directly
-            : `http://localhost:5000${eventData.certificate.templateUrl}`; // Local path
+            : `${BACKEND_URL}${eventData.certificate.templateUrl}`; // Local path
           setCertificateImage(imgUrl);
         }
       }

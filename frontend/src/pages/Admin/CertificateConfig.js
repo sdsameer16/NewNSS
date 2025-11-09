@@ -4,6 +4,9 @@ import axios from 'axios';
 import toast from 'react-hot-toast';
 // Removed PDF-related imports - now using images
 
+// Get backend URL from environment variable
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:5000';
+
 export default function CertificateConfig() {
   const { eventId } = useParams();
   const navigate = useNavigate();
@@ -66,7 +69,10 @@ export default function CertificateConfig() {
           setAutoSend(response.data.certificate.autoSend);
         }
         if (response.data.certificate.templateUrl) {
-          const imgUrl = `http://localhost:5000${response.data.certificate.templateUrl}`;
+          // Check if URL is already a full URL (Cloudinary) or a local path
+          const imgUrl = response.data.certificate.templateUrl.startsWith('http')
+            ? response.data.certificate.templateUrl  // Use Cloudinary URL directly
+            : `${BACKEND_URL}${response.data.certificate.templateUrl}`; // Local path
           setImageUrl(imgUrl);
           
           // Load image to get dimensions
